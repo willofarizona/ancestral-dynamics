@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ancestral Dynamics — Independent Comparative Genomics Research</title>
+<meta name="description" content="Ancestral Dynamics is an independent comparative genomics research project studying Pleistocene and modern felids to understand the genetic basis of coat, hair, and skeletal traits, and validating candidates with precision CRISPR knock-in mouse models.">
+<meta name="theme-color" content="#07090C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ancestral Dynamics — Independent Comparative Genomics Research">
+<meta property="og:description" content="Comparative genomics of Pleistocene and modern felids, from ancient DNA to functional validation in precision knock-in mouse models.">
+<meta property="og:image" content="assets/smilodon-living.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090C'/%3E%3Cpath d='M10 5c0 7 12 7 12 11s-12 4-12 11M22 5c0 7-12 7-12 11s12 4 12 11' stroke='%23E3A94B' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/smilodon-skeleton.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/smilodon-living.webp" type="image/webp">
+<style>
+:root{--bg:#07090C;--bg2:#0B0E13;--line:rgba(255,255,255,.08);--text:#EDEAE3;--muted:#9A9CA3;--amber:#E3A94B;--amber2:#F6CF86;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:linear-gradient(to bottom,rgba(7,9,12,.85),rgba(7,9,12,0));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:.02em;text-decoration:none;font-size:15px}
+.brand svg{width:22px;height:22px}
+.nav nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.nav nav a{text-decoration:none;transition:color .2s}
+.nav nav a:hover{color:var(--text)}
+.nav .cta{border:1px solid rgba(227,169,75,.45);color:var(--amber2);padding:7px 14px;border-radius:999px}
+
+/* Reconstruction showcase */
+.track{position:relative;height:260vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:84px 0 28px}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 48%,rgba(227,169,75,.07),transparent 70%);pointer-events:none}
+.hero-copy{position:relative;z-index:3;text-align:center;padding:0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:1px;background:rgba(227,169,75,.5)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.015em;margin:0 0 14px}
+.lede{max-width:680px;margin:0 auto;color:#B9BBC1;font-size:clamp(15px,1.3vw,17.5px)}
+.hero-actions{margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;transition:transform .2s,background .2s,border-color .2s}
+.btn.primary{background:var(--amber);color:#14100A}
+.btn.primary:hover{background:var(--amber2)}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.25)}
+
+.visual{position:relative;z-index:2;width:min(1100px,96vw);margin:6px auto 0;aspect-ratio:16/9;flex:0 1 auto;min-height:0}
+.visual .frame{position:absolute;inset:0}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.living{--p:0;clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0);-webkit-clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  -webkit-mask-image:linear-gradient(to right,#000 calc(var(--p) * 100% - 3%),transparent calc(var(--p) * 100% + 1%));
+  mask-image:linear-gradient(to right,#000 calc(var(--p) * 100% - 3%),transparent calc(var(--p) * 100% + 1%))}
+.scan{position:absolute;top:6%;bottom:6%;left:calc(var(--p) * 100%);width:2px;transform:translateX(-1px);background:linear-gradient(to bottom,transparent,var(--amber2) 18%,#FFF1D2 50%,var(--amber2) 82%,transparent);box-shadow:0 0 14px 3px rgba(227,169,75,.75),0 0 48px 10px rgba(227,169,75,.28);opacity:0;transition:opacity .3s;pointer-events:none}
+.scan.on{opacity:1}
+.scan::after{content:"";position:absolute;top:0;bottom:0;left:-60px;width:60px;background:linear-gradient(to right,transparent,rgba(227,169,75,.10))}
+
+.controls{position:relative;z-index:3;width:min(900px,92vw);margin:4px auto 0;text-align:center}
+.captions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5F626A;margin-bottom:10px}
+.captions span{transition:color .35s;white-space:nowrap}.captions span:first-child{text-align:left}.captions span:last-child{text-align:right}
+.captions span.active{color:var(--amber2)}
+.scrub{display:flex;align-items:center;gap:14px;width:min(640px,100%);margin:0 auto}
+.scrub label{flex:1;display:block}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:ew-resize;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--amber) calc(var(--p) * 100%),rgba(255,255,255,.12) calc(var(--p) * 100%))}
+input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--amber) calc(var(--p) * 100%),rgba(255,255,255,.12) calc(var(--p) * 100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#0B0E13;border:2px solid var(--amber2);margin-top:-8.5px;box-shadow:0 0 0 4px rgba(227,169,75,.15),0 0 16px rgba(227,169,75,.5)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#0B0E13;border:2px solid var(--amber2);box-shadow:0 0 0 4px rgba(227,169,75,.15),0 0 16px rgba(227,169,75,.5)}
+input[type=range]:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}
+.hint{margin:8px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Sections */
+section.block{padding:110px 0;border-top:1px solid var(--line);position:relative}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.01em;margin:0 0 18px}
+.intro{max-width:720px;color:#B9BBC1;font-size:17.5px;margin:0 0 48px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,#0D1016,#0A0C10);border:1px solid var(--line);border-radius:16px;padding:30px 26px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(227,169,75,.35);transform:translateY(-3px)}
+.card .num{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:20px}
+.card svg{width:34px;height:34px;color:var(--amber);margin:14px 0 18px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2;margin:0 0 10px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card em{color:#C9CBD1}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:1px;background:linear-gradient(to bottom,var(--amber),rgba(227,169,75,.1))}
+.timeline li{position:relative;padding:0 0 38px 48px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:5px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--amber);box-shadow:0 0 12px rgba(227,169,75,.45)}
+.timeline .status{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:4px}
+.timeline h3{font-family:var(--serif);font-weight:500;font-size:26px;margin:0 0 6px}
+.timeline p{margin:0;color:var(--muted);max-width:680px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-card{border:1px solid var(--line);border-radius:18px;padding:32px;background:radial-gradient(ellipse at top right,rgba(227,169,75,.08),transparent 60%),#0B0E13}
+.contact-card .name{font-family:var(--serif);font-size:30px;margin:0}
+.contact-card .role{color:var(--muted);margin:2px 0 22px}
+.contact-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:15px}
+.contact-card dt{color:#6E717A}
+.contact-card dd{margin:0}
+.contact-card a{color:var(--amber2);text-decoration:none;border-bottom:1px solid rgba(227,169,75,.35)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:#6E717A;font-size:13.5px;display:block}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.principle{border-left:2px solid var(--amber);padding-left:20px;color:#C9CBD1;font-family:var(--serif);font-size:22px;line-height:1.4;margin:0}
+
+@media (max-width:860px){
+  .cards{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:32px}
+  .nav nav a:not(.cta){display:none}
+  section.block{padding:80px 0}
+}
+@media (max-width:640px){
+  .track{height:240vh}
+  .stage{padding:72px 0 18px}
+  .visual{width:100vw;margin-top:0}
+  .lede{font-size:14.5px}
+  .captions{font-size:9.5px;letter-spacing:.04em}
+  .captions span{white-space:normal}
+  .hero-actions{margin-top:14px}
+  .btn{padding:9px 16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4c0 8 12 8 12 12s-12 4-12 12M22 4c0 8-12 8-12 12s12 4 12 12" stroke="#E3A94B" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12.5 9h7M11 16h10M12.5 23h7" stroke="#E3A94B" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></svg>Ancestral Dynamics</a>
+  <nav aria-label="Primary">
+    <a href="#research">Research</a>
+    <a href="#milestones">Milestones</a>
+    <a class="cta" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="track" id="reconstruct" aria-label="Sabretooth reconstruction showcase">
+  <div class="stage">
+    <div class="hero-copy">
+      <p class="eyebrow">Independent Comparative Genomics Research</p>
+      <h1>Ancestral Dynamics</h1>
+      <p class="lede">We compare the genomes of Pleistocene and modern felids, including Ice Age large cats, to find the genetic variants behind coat pigmentation, hair biology, and craniofacial and musculoskeletal traits. We then test leading candidates in precision CRISPR knock-in mouse models and publish the results openly.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#contact">Contact</a>
+        <a class="btn ghost" href="#research">Explore the research</a>
+      </div>
+    </div>
+
+    <div class="visual" id="visual" style="--p:0">
+      <div class="frame">
+        <picture><source srcset="assets/smilodon-skeleton.webp" type="image/webp"><img class="skeleton" src="assets/smilodon-skeleton.jpg" width="1280" height="720" alt="Articulated skeleton of a sabretooth cat (Smilodon) in side profile"></picture>
+        <picture><source srcset="assets/smilodon-living.webp" type="image/webp"><img class="living" id="living" src="assets/smilodon-living.jpg" width="1280" height="720" alt="Reconstruction of a living sabretooth cat (Smilodon) with golden-tawny fur in the same pose"></picture>
+        <div class="scan" id="scan" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="captions" aria-live="polite">
+        <span data-stage="0" class="active">01 · Ancient DNA &amp; Fossil Record</span>
+        <span data-stage="1">02 · Comparative Felid Genomics</span>
+        <span data-stage="2">03 · Functional Trait Reconstruction</span>
+      </div>
+      <div class="scrub">
+        <label for="scrub"><span class="sr">Reconstruction progress</span>
+          <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-valuetext="Skeleton">
+        </label>
+      </div>
+      <p class="hint">Scroll or drag to reconstruct</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="research">
+  <div class="wrap">
+    <p class="kicker">Research Focus</p>
+    <h2>From ancient genomes to living evidence</h2>
+    <p class="intro">Ancestral Dynamics is an independent comparative genomics research project. Our work links sequence-level discoveries in extinct and living cats to testable biology, using openly documented methods.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="num">01</span>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 3c0 8 12 8 12 13S10 21 10 29M22 3c0 8-12 8-12 13s12 5 12 13"/><path d="M12.5 8h7M11.5 16h9M12.5 24h7"/></svg>
+        <h3>Comparative Ancient Genomes</h3>
+        <p>Multi-species comparative ancient-DNA pipelines align Pleistocene felid genomes with modern cats to identify conserved and lineage-specific variants in genes such as <em>CORIN</em> and the agouti pigmentation pathway.</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5"/></svg>
+        <h3>Functional Trait Validation via Precision Knock-In Models</h3>
+        <p>Candidate single-nucleotide variants are introduced into carefully chosen mouse background strains using precision CRISPR knock-in, so their effects on coat color, hair, and skeletal traits can be measured directly.</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h14a3 3 0 0 1 3 3v19H9a3 3 0 0 1-3-3V5z"/><path d="M6 24a3 3 0 0 1 3-3h14M11 11h8M11 15h6"/></svg>
+        <h3>Open Scientific Publishing</h3>
+        <p>We work toward peer-reviewed, openly shared methods and results, so comparative genomics of extinct species stays accessible to researchers everywhere rather than held by a few institutions.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="milestones">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Current Milestones</p>
+      <h2>Where the work stands</h2>
+      <p class="principle">Independent science, built to be shared: open methods, reproducible pipelines, and results meant for the wider research community.</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <span class="status">Completed · Ongoing analysis</span>
+        <h3>Comparative Felid &amp; Pleistocene Genome Analysis</h3>
+        <p>Built and ran multi-species comparative ancient-DNA analysis pipelines across Pleistocene and modern felid genomes, producing prioritized candidate genes for coat, hair, and skeletal traits.</p>
+      </li>
+      <li>
+        <span class="status">Filed</span>
+        <h3>U.S. Provisional Patent Filings</h3>
+        <p>Filed U.S. provisional patent applications covering key discoveries from the comparative genomics work.</p>
+      </li>
+      <li>
+        <span class="status">In design</span>
+        <h3>Pilot Knock-In Mouse Study Design</h3>
+        <p>Designing an experimental pilot study of precision CRISPR single-nucleotide knock-in mouse models with specialized genome-engineering facilities.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Founder &amp; Contact</p>
+      <h2>Get in touch</h2>
+      <p class="intro" style="margin-bottom:0">For research collaborations, genome-engineering partnerships, or questions about our work, reach out by email.</p>
+    </div>
+    <div class="contact-card">
+      <p class="name">William Hick</p>
+      <p class="role">Founder, Ancestral Dynamics</p>
+      <dl>
+        <dt>Location</dt><dd>Scottsdale, Arizona</dd>
+        <dt>Email</dt><dd><a href="mailto:wh229@nau.edu">wh229@nau.edu</a></dd>
+      </dl>
+      <div style="margin-top:24px"><a class="btn primary" href="mailto:wh229@nau.edu">Email William</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ancestral Dynamics · Scottsdale, Arizona</span><span>Independent comparative genomics research</span></div></footer>
+
+<script>
+(function(){
+  var track=document.getElementById('reconstruct');
+  var visual=document.getElementById('visual');
+  var living=document.getElementById('living');
+  var scan=document.getElementById('scan');
+  var scrub=document.getElementById('scrub');
+  var caps=[].slice.call(document.querySelectorAll('.captions span'));
+  var manual=null, current=0, ticking=false;
+
+  function scrollProgress(){
+    var rect=track.getBoundingClientRect();
+    var dist=track.offsetHeight-window.innerHeight;
+    if(dist<=0) return 0;
+    return Math.min(1,Math.max(0,-rect.top/dist));
+  }
+  function render(p){
+    current=p;
+    visual.style.setProperty('--p',p.toFixed(4));
+    living.style.setProperty('--p',p.toFixed(4));
+    scrub.style.setProperty('--p',p.toFixed(4));
+    scan.style.setProperty('--p',p.toFixed(4));
+    scan.classList.toggle('on',p>0.005&&p<0.995);
+    scrub.value=Math.round(p*1000);
+    scrub.setAttribute('aria-valuetext',Math.round(p*100)+'% reconstructed');
+    var s=p<0.34?0:(p<0.67?1:2);
+    caps.forEach(function(c,i){c.classList.toggle('active',i===s);});
+  }
+  function update(){
+    ticking=false;
+    render(manual!==null?manual:scrollProgress());
+  }
+  function request(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
+  window.addEventListener('scroll',function(){ manual=null; request(); },{passive:true});
+  window.addEventListener('resize',request);
+  scrub.addEventListener('input',function(){ manual=scrub.value/1000; render(manual); });
+  render(scrollProgress());
+})();
+</script>
+</body>
+</html>
